@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Avia · Сессии</title>
+<style>body{margin:5% auto;padding:0 4%;max-width:960px;background:#f4f6fa;color:#172842;font:16px system-ui}small{letter-spacing:2px}select,button,section{background:white;border:0;border-radius:12px;padding:14px;margin:4px}button{background:#ffdc48}section{margin:20px 0;padding:26px}b{font-size:28px}article{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}div{margin:12px 0;background:linear-gradient(90deg,#a7e7df var(--p),#f0f4f9 0);padding:9px;border-radius:6px}span{float:right;font-variant-numeric:tabular-nums}</style>
+<small>Т-БАНК / АВИА &nbsp; • &nbsp; 01–09 2025</small><h1>От поиска до покупки</h1>
+<form id="filters"></form><section><article id="cards"></article></section>
+<section><h3>Все этапы до указанного включительно</h3>Длина полосы — доля от поисков. Справа — сессии и переход с предыдущего шага.<main></main></section>
+<p>Успех определяется статусом «Успешные». Порядок регистрации фронта и бэка ненадёжен. Строгий путь требует роста времени между экранами.</p>
+<script>
+const data=[["2025-01", "", "", "", "", 4784, 394, 4677, 4223, 2241, 864, 382, 382, 370, 25], ["2025-02", "", "", "", "", 4004, 264, 3920, 3569, 1939, 705, 255, 255, 241, 25], ["2025-03", "", "", "", "", 4374, 294, 4300, 3820, 1983, 767, 280, 279, 262, 32], ["2025-04", "", "", "", "", 4475, 280, 4389, 3866, 1920, 733, 260, 260, 251, 19], ["2025-05", "", "", "", "", 4659, 283, 4566, 4029, 2070, 736, 264, 262, 254, 23], ["2025-06", "", "", "", "", 4575, 264, 4511, 3959, 2065, 716, 246, 246, 239, 15], ["2025-07", "", "", "", "", 4061, 82, 3973, 3452, 1645, 463, 81, 81, 75, 6], ["2025-08", "", "", "", "", 4390, 293, 4267, 3836, 2061, 761, 264, 264, 251, 19], ["2025-09", "", "", "", "", 3239, 210, 3153, 2816, 1530, 590, 194, 194, 180, 10]], names=['Месяц'], fmt=n=>n.toLocaleString('ru'),pct=(a,b)=>b?(100*a/b).toFixed(2)+'%':'—';
+filters.innerHTML=names.map((n,i)=>'<select aria-label="'+n+'"><option value="">'+n+'</option>'+[...new Set(data.map(r=>r[i]))].sort().map(x=>'<option>'+x+'</option>').join('')+'</select>').join('')+'<button type=reset>Сбросить</button>';
+function draw(){
+let rows=data.filter(r=>[...document.querySelectorAll('select')].every((s,i)=>!s.value||s.value==r[i])),sum=i=>rows.reduce((a,r)=>a+r[i],0),n=sum(5),w=sum(6);
+cards.innerHTML=['Сессии','С успехом','Конверсия','Строгий путь'].map((x,i)=>'<label>'+x+'<br><b>'+[fmt(n),fmt(w),pct(w,n),fmt(sum(14))][i]+'</b></label>').join('');
+document.querySelector('main').innerHTML=['Поиск','Выдача','Оффер','Чекаут','Фронт','Бэк','Успех'].map((s,i)=>'<div style="--p:'+ (sum(7)?pct(sum(i+7),sum(7)):'0%')+'"><span>'+fmt(sum(i+7))+' · '+(i?pct(sum(i+7),sum(i+6)):'—')+'</span>'+s+'</div>').join('')}
+filters.onchange=draw;filters.onreset=()=>setTimeout(draw);draw()
+</script>

@@ -1,0 +1,2 @@
+"sum(events_n)","count()","uniqExact(customer)","sum(won)","uniqExactIf(customer, equals(won, 1))","countIf(greater(variants, 1))","sum(tied)","repeat_success","diff_prices","diff_times","no_front","no_search","search_wins"
+244345,38561,1900,2364,1769,0,52,230,16,230,216,20,2344
